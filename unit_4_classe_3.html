@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Unit 4 - English Skills Test (Classe 3ª)</title>
+
+  <!-- Google Fonts: Sniglet Regular (400) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sniglet&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Sniglet', Verdana, Arial, sans-serif !important;
+      font-weight: 400 !important;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f0f8ff;
+      color: #183a5a;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6, strong, b, th, button, input, select, label, span, div, p, textarea {
+      font-weight: 400 !important;
+    }
+
+    .btn-kids {
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-kids:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 0.55s ease-in-out infinite;
+    }
+
+    .review-block {
+      background: #ffffff;
+      border: 1.5px solid #bfe0fc;
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .review-block-title {
+      font-size: 0.9rem;
+      color: #1c7ed6;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .review-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; }
+    .review-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px; }
+    .review-grid-5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: 6px; }
+    .review-item-pill {
+      border-radius: 10px;
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      border: 1.5px solid #bfe0fc;
+    }
+    .review-item-pill.ok { background: #e3f7ed; border-color: #52b080; color: #1b5e3c; }
+    .review-item-pill.ko { background: #fdeeee; border-color: #e06c75; color: #9c3838; }
+
+    .fp-skill-card {
+      border: 1.5px solid #bfe0fc;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .fp-skill-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #e3f2fd;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      color: #183a5a;
+      text-transform: uppercase;
+    }
+    .fp-ex-group {
+      margin-top: 6px;
+      border: 1px solid #d0ebff;
+      border-radius: 8px;
+      padding: 6px;
+      background: #f8fbff;
+    }
+    .fp-ex-title { font-size: 0.72rem; color: #1c7ed6; margin-bottom: 4px; text-transform: uppercase; }
+    .fp-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+    .fp-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .fp-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .fp-pill {
+      font-size: 0.68rem;
+      padding: 2px 5px;
+      border-radius: 5px;
+      border: 1px solid #cbd5e1;
+      line-height: 1.2;
+    }
+    .fp-pill.ok { background: #e3f7ed; border-color: #52b080; color: #1b5e3c; }
+    .fp-pill.ko { background: #fdeeee; border-color: #e06c75; color: #9c3838; }
+
+    @page { size: A4 portrait; margin: 7mm; }
+    @media print {
+      html, body { background: #ffffff !important; padding: 0 !important; margin: 0 !important; }
+      .no-print { display: none !important; }
+      #main-shell { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      #teacher-modal-backdrop { position: static !important; background: transparent !important; padding: 0 !important; }
+      #teacher-modal-card { max-height: none !important; overflow: visible !important; border: 1.5px solid #bfe0fc !important; padding: 8px !important; }
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="no-print max-w-5xl mx-auto mb-3 bg-white rounded-[22px] border-2 border-[#bfe0fc] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="goToSkillHub()" title="Torna alla scelta delle 4 abilità" class="w-10 h-10 rounded-2xl bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white flex items-center justify-center text-xl cursor-pointer btn-kids">
+        🇬🇧
+      </button>
+      <div>
+        <div class="text-xs text-[#1c7ed6] tracking-wide uppercase">
+          INGLESE • CLASSE 3ª PRIMARIA
+        </div>
+        <h1 id="app-main-title" class="text-base sm:text-xl text-[#183a5a] leading-tight uppercase">
+          UNIT 4: SPORTS &amp; CAN / CAN'T
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" id="active-skill-pill" onclick="goToSkillHub()" class="hidden btn-kids bg-[#e7f5ff] border-2 border-[#339af0] text-[#1c7ed6] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🏠 MENU ABILITÀ
+      </button>
+
+      <button type="button" id="student-badge" onclick="goToSkillHub(true)" title="Dati alunno della postazione" class="hidden btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm items-center gap-1.5 cursor-pointer uppercase">
+        <span>👤</span>
+        <span id="student-badge-text">ALUNNO</span>
+      </button>
+
+      <button type="button" onclick="openFullPrintSheet()" title="Stampa scheda completa delle risposte" class="btn-kids bg-[#e3f7ed] border-2 border-[#52b080] text-[#1b5e3c] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🖨️ SCHEDA
+      </button>
+
+      <button type="button" id="btn-speed" onclick="toggleSpeechSpeed()" title="Cambia velocità voce inglese" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">
+        🔊 1.0X
+      </button>
+
+      <button type="button" onclick="openTeacherPinModal('REGISTER')" title="Area riservata docente" class="btn-kids bg-[#f8fbff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+        🔐
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main id="main-shell" class="max-w-5xl mx-auto">
+
+    <!-- SCHERMATA 0: HUB -->
+    <section id="screen-hub" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+      <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-[20px] p-4 sm:p-5 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🎒</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">I TUOI DATI (POSTAZIONE ASSEGNATA)</h2>
+          </div>
+          <span class="text-xs sm:text-sm text-[#1c7ed6] bg-white border border-[#bfe0fc] px-3 py-1 rounded-xl">
+            SALVATI IN AUTOMATICO SU QUESTO PC
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="input-nome" class="block text-sm text-[#183a5a] mb-1 uppercase">NOME *</label>
+            <input type="text" id="input-nome" placeholder="ES. GIULIA" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label for="input-cognome" class="block text-sm text-[#183a5a] mb-1 uppercase">COGNOME *</label>
+            <input type="text" id="input-cognome" placeholder="ES. ROSSI" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+          <div>
+            <label for="input-classe" class="block text-sm text-[#183a5a] mb-1 uppercase">CLASSE *</label>
+            <input type="text" id="input-classe" value="3A" placeholder="ES. 3A" oninput="syncStudentInputs()" class="w-full px-3.5 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-white text-[#183a5a] text-base focus:border-[#339af0] focus:outline-none uppercase" />
+          </div>
+        </div>
+
+        <div id="hub-error" class="hidden mt-3 bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm text-center uppercase">
+          ⚠️ SCRIVI IL TUO NOME, COGNOME E CLASSE PRIMA DI APRIRE UNA SEZIONE!
+        </div>
+      </div>
+
+      <div class="text-center mb-4">
+        <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">SCEGLI L'ABILITÀ DA SVOLGERE</h2>
+        <p class="text-sm text-[#1c7ed6]">OGNI ABILITÀ VIENE VALUTATA IN DECIMI (0 – 10). UNA VOLTA CONSEGNATA, È SBLOCCABILE SOLO DAL DOCENTE.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <button type="button" id="hub-card-LISTENING" onclick="openSkillCategory('LISTENING')" class="btn-kids text-left bg-[#e7f5ff] hover:bg-[#d0ebff] border-2 border-b-[6px] border-[#339af0] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#339af0] text-white flex items-center justify-center text-3xl shrink-0">🎧</div>
+            <div>
+              <div class="text-xs text-[#1c7ed6] uppercase">ABILITÀ 1 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">LISTENING</div>
+              <div class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">SPORTS (1–9), HE &amp; SHE CAN/CAN'T</div>
+            </div>
+          </div>
+          <span id="hub-badge-LISTENING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-SPEAKING" onclick="openSkillCategory('SPEAKING')" class="btn-kids text-left bg-[#fff9db] hover:bg-[#fff3bf] border-2 border-b-[6px] border-[#fcc419] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#fcc419] text-[#183a5a] flex items-center justify-center text-3xl shrink-0">🗣️</div>
+            <div>
+              <div class="text-xs text-[#b07d00] uppercase">ABILITÀ 2 • 18 DOMANDE ORALI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">SPEAKING</div>
+              <div class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">LOOK AT THE BEDROOM &amp; ANSWER</div>
+            </div>
+          </div>
+          <span id="hub-badge-SPEAKING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-READING" onclick="openSkillCategory('READING')" class="btn-kids text-left bg-[#e3f7ed] hover:bg-[#d3f9d8] border-2 border-b-[6px] border-[#52b080] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#40c057] text-white flex items-center justify-center text-3xl shrink-0">📖</div>
+            <div>
+              <div class="text-xs text-[#1b5e3c] uppercase">ABILITÀ 3 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">READING</div>
+              <div class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">MATCH, SHORT ANSWERS &amp; EMILY T/F</div>
+            </div>
+          </div>
+          <span id="hub-badge-READING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+
+        <button type="button" id="hub-card-WRITING" onclick="openSkillCategory('WRITING')" class="btn-kids text-left bg-[#f3f0ff] hover:bg-[#e5dbff] border-2 border-b-[6px] border-[#9775fa] rounded-[24px] p-5 flex items-center justify-between gap-4 cursor-pointer">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-[#845ef7] text-white flex items-center justify-center text-3xl shrink-0">✏️</div>
+            <div>
+              <div class="text-xs text-[#5f3dc4] uppercase">ABILITÀ 4 • 3 ESERCIZI</div>
+              <div class="text-2xl sm:text-3xl text-[#183a5a] uppercase">WRITING</div>
+              <div class="text-xs sm:text-sm text-[#183a5a]/80 mt-0.5">CAN/CAN'T, WELL/AT ALL &amp; MATCH</div>
+            </div>
+          </div>
+          <span id="hub-badge-WRITING" class="bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase">APRI ➡️</span>
+        </button>
+      </div>
+
+      <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="openFullPrintSheet()" class="btn-kids bg-[#339af0] hover:bg-[#228be6] border-2 border-b-[5px] border-[#1c7ed6] text-white text-base sm:text-lg px-7 py-3.5 rounded-2xl cursor-pointer uppercase flex items-center gap-2">
+          <span>🖨️</span>
+          <span>STAMPA TUTTE LE RISPOSTE (SCHEDA COMPLETA)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 1: LISTENING (2 SCHERMATE: ES 1 | ES 2 + ES 3)
+         ========================================================= -->
+    <div id="skill-section-listening" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🎧</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: LISTENING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <nav class="no-print grid grid-cols-2 gap-2 mb-3">
+        <button type="button" id="tab-btn-1" onclick="goToStep(1)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer">
+          <span class="bg-white text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span><span>SPORTS (1–9)</span>
+        </button>
+        <button type="button" id="tab-btn-2" onclick="goToStep(2)" class="btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer">
+          <span class="bg-[#e7f5ff] text-[#1c7ed6] w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span><span>HE &amp; SHE CAN/CAN'T</span>
+        </button>
+      </nav>
+
+      <!-- L1: LISTEN AND NUMBER (1–9) -->
+      <section id="step-1" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#40c057] text-white text-xl flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LISTEN AND NUMBER (1–9).</h2>
+              <p class="text-sm text-[#1c7ed6]">ASCOLTA L'AUDIO (MAX 2 VOLTE) E NUMERA GLI SPORT DA 1 A 9.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-play-ex1" onclick="playAllEx1()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+              <span>🔊</span><span>ASCOLTA TUTTO (2 RIMASTI)</span>
+            </button>
+            <button type="button" id="btn-unlock-ex1" onclick="openTeacherPinModal('UNLOCK_EX1')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+          </div>
+        </div>
+        <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs sm:text-sm text-[#183a5a] uppercase">🔢 SCEGLI IL NUMERO DA INSERIRE:</span>
+            <span id="ex1-active-hint" class="text-xs sm:text-sm bg-[#339af0] text-white px-3 py-1 rounded-xl uppercase">NUMERO ATTIVO: 1</span>
+          </div>
+          <div id="ex1-audio-bar" class="grid grid-cols-9 gap-2"></div>
+        </div>
+        <div id="ex1-grid" class="grid grid-cols-3 gap-3 sm:gap-4"></div>
+        <div class="mt-6 flex justify-end">
+          <button type="button" onclick="goToStep(2)" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg px-7 py-3 rounded-2xl cursor-pointer uppercase">VAI AGLI ESERCIZI 2 E 3 ➡️</button>
+        </div>
+      </section>
+
+      <!-- L2 + L3: HE CAN/CAN'T & SHE CAN/CAN'T -->
+      <section id="step-2" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6 space-y-6">
+        <!-- PARTE 2: BOY (6 AZIONI) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-2xl bg-[#339af0] text-white text-xl flex items-center justify-center">2</span>
+              <div>
+                <h2 class="text-lg sm:text-2xl text-[#183a5a] uppercase">👦 LISTEN: WHAT HE CAN / CAN'T DO.</h2>
+                <p class="text-xs sm:text-sm text-[#1c7ed6]">SCEGLI <span class="text-[#1b5e3c]">⭕ CAN</span> O <span class="text-[#9c3838]">❌ CAN'T</span> PER OGNI ATTIVITÀ.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-play-ex2" onclick="playAllEx2()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+                <span>🔊</span><span>ASCOLTA LUI (2 RIMASTI)</span>
+              </button>
+              <button type="button" id="btn-unlock-ex2" onclick="openTeacherPinModal('UNLOCK_EX2')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+            </div>
+          </div>
+          <div id="ex2-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+        </div>
+
+        <hr class="border-t-2 border-dashed border-[#bfe0fc]" />
+
+        <!-- PARTE 3: GIRL (6 AZIONI) -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-2xl bg-[#f06595] text-white text-xl flex items-center justify-center">3</span>
+              <div>
+                <h2 class="text-lg sm:text-2xl text-[#183a5a] uppercase">👧 LISTEN: WHAT SHE CAN / CAN'T DO.</h2>
+                <p class="text-xs sm:text-sm text-[#1c7ed6]">SCEGLI <span class="text-[#1b5e3c]">⭕ CAN</span> O <span class="text-[#9c3838]">❌ CAN'T</span> PER OGNI ATTIVITÀ.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-play-ex3" onclick="playAllEx3()" class="btn-kids bg-[#f06595] border-b-[4px] border-[#c2255c] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+                <span>🔊</span><span>ASCOLTA LEI (2 RIMASTI)</span>
+              </button>
+              <button type="button" id="btn-unlock-ex3" onclick="openTeacherPinModal('UNLOCK_EX3')" class="btn-kids bg-[#fff9db] border-2 border-[#fcc419] text-[#8a6100] px-3 py-2 rounded-2xl text-xs cursor-pointer uppercase">🔓 +1 ASCOLTO</button>
+            </div>
+          </div>
+          <div id="ex3-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-4 border-t-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToStep(1)" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ ESERCIZIO 1</button>
+          <button type="button" onclick="submitListeningTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-2xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA LISTENING</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         CATEGORIA 2: SPEAKING (18 DOMANDE ORALI)
+         ========================================================= -->
+    <section id="skill-section-speaking" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🗣️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: SPEAKING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-2xl bg-[#fcc419] text-[#183a5a] text-xl flex items-center justify-center">🗣️</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">LOOK AND ANSWER.</h2>
+              <p class="text-sm text-[#1c7ed6]">OSSERVA LA CAMERETTA E VALUTA LE 18 RISPOSTE ORALI.</p>
+            </div>
+          </div>
+          <button type="button" onclick="playAllSpeakingQuestions()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm flex items-center gap-2 cursor-pointer uppercase">
+            <span>🔊</span><span>ASCOLTA TUTTE</span>
+          </button>
+        </div>
+
+        <!-- SCENA CAMERETTA (SVG) -->
+        <div class="mb-5 flex justify-center">
+          <svg viewBox="0 0 760 360" class="w-full max-w-4xl rounded-3xl border-2 border-[#bfe0fc] bg-[#ffe8cc] shadow-sm">
+            <rect x="0" y="0" width="760" height="230" fill="#ffd8a8"/>
+            <polygon points="0,230 760,230 760,360 0,360" fill="#f3d9b1"/>
+            <rect x="240" y="30" width="110" height="200" fill="#339af0" stroke="#183a5a" stroke-width="3"/>
+            <circle cx="255" cy="135" r="5" fill="#ffd43b"/>
+            <rect x="75" y="55" width="120" height="125" fill="#d0bfff" stroke="#fff" stroke-width="5"/>
+            <text x="135" y="130" text-anchor="middle" font-size="48">🏐</text>
+            <rect x="395" y="55" width="160" height="115" fill="#c3fae8" stroke="#fff" stroke-width="5"/>
+            <text x="475" y="128" text-anchor="middle" font-size="52">🏇</text>
+            <text x="615" y="160" text-anchor="middle" font-size="95">🚲</text>
+            <text x="325" y="215" text-anchor="middle" font-size="55">🎸</text>
+            <text x="415" y="195" text-anchor="middle" font-size="45">🛼</text>
+            <rect x="65" y="185" width="210" height="135" rx="8" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <rect x="80" y="195" width="180" height="45" fill="#fcc2d7" stroke="#183a5a" stroke-width="2"/>
+            <text x="170" y="228" text-anchor="middle" font-size="36">🤿</text>
+            <text x="120" y="290" text-anchor="middle" font-size="28">📓</text>
+            <text x="170" y="290" text-anchor="middle" font-size="28">✏️</text>
+            <text x="235" y="295" text-anchor="middle" font-size="32">🩰</text>
+            <rect x="295" y="265" width="205" height="80" rx="8" fill="#8ce99a" stroke="#183a5a" stroke-width="3"/>
+            <rect x="310" y="275" width="175" height="55" fill="#ff8787" stroke="#183a5a" stroke-width="2"/>
+            <text x="398" y="316" text-anchor="middle" font-size="42">🥋</text>
+            <ellipse cx="520" cy="245" rx="90" ry="38" fill="#4dabf7" stroke="#183a5a" stroke-width="2.5"/>
+            <text x="490" y="242" text-anchor="middle" font-size="52">👦</text>
+            <text x="550" y="242" text-anchor="middle" font-size="52">👧</text>
+            <text x="520" y="268" text-anchor="middle" font-size="30">🎮</text>
+            <rect x="615" y="225" width="95" height="65" rx="6" fill="#495057" stroke="#183a5a" stroke-width="3"/>
+            <text x="662" y="268" text-anchor="middle" font-size="32">🖥️</text>
+          </svg>
+        </div>
+
+        <div class="bg-[#fff9db] border-2 border-[#fcc419] rounded-2xl px-3.5 py-2 text-xs sm:text-sm text-[#8a6100] flex items-center justify-between gap-2 uppercase mb-3">
+          <span>👩‍🏫 VALUTAZIONE ORALE (18 DOMANDE):</span>
+          <span id="speaking-live-counter">0 / 18 VALUTATE</span>
+        </div>
+        <div id="speaking-questions-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        <div class="mt-5 pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ MENU ABILITÀ</button>
+          <button type="button" onclick="submitSpeakingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-6 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA SPEAKING</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 3: READING (23 PUNTI TOTALI)
+         ========================================================= -->
+    <section id="skill-section-reading" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">📖</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: READING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6 space-y-6">
+        <!-- R1: Read and match (10) CON PULSANTI E IMMAGINI GRANDI -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#40c057] text-white flex items-center justify-center">1</span>
+            <div>
+              <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">READ AND MATCH (1–10).</h2>
+              <p class="text-xs sm:text-sm text-[#1c7ed6]">CLICCA SU UN'AZIONE QUI SOTTO E POI CLICCA SULL'IMMAGINE GIUSTA.</p>
+            </div>
+          </div>
+
+          <div id="read-ex1-buttons" class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3 mb-4 flex flex-wrap justify-center gap-2"></div>
+          <div id="read-ex1-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"></div>
+        </div>
+
+        <!-- R2: Read and match Q/A (5) -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#40c057] text-white flex items-center justify-center">2</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">READ AND MATCH (1–5 → A–E).</h2>
+          </div>
+          <div class="bg-[#f4faff] border border-[#bfe0fc] rounded-2xl p-3 mb-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm">
+            <div><strong>a.</strong> No, I can't play video games.</div>
+            <div><strong>b.</strong> No, he can't.</div>
+            <div><strong>c.</strong> Yes, she can.</div>
+            <div><strong>d.</strong> Yes, they can.</div>
+            <div><strong>e.</strong> Yes, I can.</div>
+          </div>
+          <div id="read-ex2-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- R3: Emily, Alan, Lucy (8 T/F) CON INTERLINEA AMPIA -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#40c057] text-white flex items-center justify-center">3</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">READ AND CIRCLE T (TRUE) OR F (FALSE).</h2>
+          </div>
+          <div class="bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-5 sm:p-6 mb-4 text-base sm:text-lg leading-[2.1] tracking-wide text-[#183a5a]">
+            Hello, my name's <strong>Emily</strong>. My best friends are <strong>Alan</strong> and <strong>Lucy</strong>.<br/>
+            Lucy and I can play volleyball well. Alan can't play volleyball but he can rollerblade very well.<br/>
+            He can swim too, but he can't play video games at all.<br/>
+            Lucy can't play the guitar, but she can ride a horse and play football.<br/>
+            I can ride a bike very well and I can dance. I love it.<br/>
+            Oh, Alan and I can do judo too. Lucy can't do judo and she doesn't like it at all.
+          </div>
+          <div id="read-ex3-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ MENU ABILITÀ</button>
+          <button type="button" onclick="submitReadingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA READING</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CATEGORIA 4: WRITING (22 PUNTI TOTALI)
+         ========================================================= -->
+    <section id="skill-section-writing" class="hidden">
+      <div class="no-print mb-3 bg-white rounded-[20px] border-2 border-[#bfe0fc] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">✏️</span>
+          <span class="text-lg sm:text-xl text-[#183a5a] uppercase">CATEGORIA: WRITING</span>
+        </div>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#1c7ed6] px-3 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">⬅️ TORNA ALLE 4 ABILITÀ</button>
+      </div>
+
+      <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6 space-y-6">
+        <!-- W1: Write what they can and can't do (4) CON IMMAGINI GRANDI -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#845ef7] text-white flex items-center justify-center">1</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">WRITE WHAT THEY CAN AND CAN'T DO.</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1c7ed6] mb-3">ESEMPIO: <strong>She can swim but she can't play the guitar.</strong></p>
+          <div id="write-ex1-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- W2: Answer using very well – well – at all (10) -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#845ef7] text-white flex items-center justify-center">2</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">ANSWER. USE VERY WELL – WELL – AT ALL.</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-[#1c7ed6] mb-3">RISPOSTE PERSONALI (VALUTATE CON <strong>YES, I CAN ... WELL / VERY WELL</strong> O <strong>NO, I CAN'T ... AT ALL</strong>).</p>
+          <div id="write-ex2-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- W3: Match (8) -->
+        <div>
+          <div class="flex items-center gap-2.5 border-b-2 border-[#e3f2fd] pb-2 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-[#845ef7] text-white flex items-center justify-center">3</span>
+            <h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">MATCH (1–8 → A–H).</h2>
+          </div>
+          <div class="bg-[#f4faff] border border-[#bfe0fc] rounded-2xl p-3 mb-3 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm">
+            <div><strong>a.</strong> No, I can't.</div>
+            <div><strong>b.</strong> Yes, he can.</div>
+            <div><strong>c.</strong> Yes, they can.</div>
+            <div><strong>d.</strong> Yes, she can.</div>
+            <div><strong>e.</strong> In the garden.</div>
+            <div><strong>f.</strong> No, he can't rollerblade at all.</div>
+            <div><strong>g.</strong> My favourite sport is judo.</div>
+            <div><strong>h.</strong> Yes, I can play video games very well.</div>
+          </div>
+          <div id="write-ex3-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="pt-4 border-t-2 border-[#e3f2fd] flex flex-wrap items-center justify-between gap-3">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-2.5 rounded-2xl cursor-pointer uppercase">⬅️ MENU ABILITÀ</button>
+          <button type="button" onclick="submitWritingTest()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white text-lg sm:text-xl px-7 py-3.5 rounded-2xl cursor-pointer uppercase">✅ CONSEGNA WRITING</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHERMATA RISULTATI -->
+    <section id="screen-results" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-5 sm:p-7">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="text-4xl sm:text-5xl">🏆</div>
+          <div>
+            <h2 class="text-2xl sm:text-3xl text-[#183a5a] uppercase">VERIFICA COMPLETATA!</h2>
+            <p class="text-sm text-[#1c7ed6] uppercase">ECCO LA TUA VALUTAZIONE E IL DETTAGLIO DELLE RISPOSTE.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 mb-4 items-stretch">
+        <div id="student-summary-banner" class="md:col-span-6 bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-4 flex flex-col justify-center text-base sm:text-lg text-[#183a5a]"></div>
+        <div id="final-grade-box" class="md:col-span-6 bg-[#e3f7ed] border-2 border-[#52b080] rounded-2xl p-4 flex flex-col items-center justify-center text-center">
+          <div class="text-xs text-[#1b5e3c] uppercase tracking-wider">VALUTAZIONE FINALE</div>
+          <div id="final-grade-value" class="text-3xl sm:text-4xl text-[#1b5e3c] mt-0.5">10 / 10</div>
+          <div id="final-grade-label" class="text-xl sm:text-2xl text-[#1b5e3c] uppercase mt-0.5">OTTIMO</div>
+          <div id="final-raw-errors" class="text-xs sm:text-sm text-[#1b5e3c] mt-1"></div>
+        </div>
+      </div>
+
+      <div id="cloud-sync-banner" class="no-print mb-5 rounded-2xl border-2 px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-2 bg-[#f4faff] border-[#bfe0fc] text-[#183a5a]">
+        <span id="cloud-sync-text">☁️ SALVATAGGIO SUL REGISTRO IN CORSO...</span>
+        <button type="button" id="btn-retry-sync" onclick="retryLastCloudSync()" class="hidden btn-kids bg-[#339af0] text-white px-3 py-1 rounded-xl text-xs cursor-pointer uppercase">🔄 RIPROVA INVIO</button>
+      </div>
+
+      <div class="bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-[20px] p-4 mb-5">
+        <h3 class="text-lg sm:text-xl text-[#183a5a] mb-3 uppercase">📋 RIEPILOGO RISPOSTE ED ERRORI:</h3>
+        <div id="detailed-review" class="space-y-4"></div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#f4faff] border-2 border-b-[4px] border-[#bfe0fc] text-[#183a5a] px-5 py-3 rounded-2xl cursor-pointer uppercase">🖨️ STAMPA QUESTA ABILITÀ</button>
+        <button type="button" onclick="openFullPrintSheet()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-5 py-3 rounded-2xl cursor-pointer uppercase">📄 SCHEDA COMPLETA</button>
+        <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#40c057] border-b-[5px] border-[#2b8a3e] text-white px-6 py-3 rounded-2xl cursor-pointer uppercase">🎯 TORNA ALLE 4 ABILITÀ</button>
+      </div>
+    </section>
+
+    <section id="full-print-sheet" class="hidden bg-white rounded-[24px] border-2 border-[#bfe0fc] p-4 sm:p-6"></section>
+  </main>
+
+  <!-- PIN MODAL -->
+  <div id="pin-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-xs p-5 text-center">
+      <div class="text-3xl mb-1">🔐</div>
+      <h3 class="text-xl text-[#183a5a] uppercase">AREA DOCENTE</h3>
+      <p class="text-xs text-[#1c7ed6] mb-3 uppercase">INSERISCI IL CODICE PIN</p>
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center text-2xl tracking-[0.35em] px-4 py-2.5 rounded-2xl border-2 border-[#bfe0fc] bg-[#f4faff] text-[#183a5a] mb-2" />
+      <div id="pin-error-msg" class="hidden text-xs text-[#9c3838] bg-[#fdeeee] border border-[#e06c75] rounded-xl py-1.5 px-2 mb-2 uppercase">❌ CODICE ERRATO!</div>
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <button type="button" onclick="appendPinDigit('1')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">1</button>
+        <button type="button" onclick="appendPinDigit('2')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">2</button>
+        <button type="button" onclick="appendPinDigit('3')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">3</button>
+        <button type="button" onclick="appendPinDigit('4')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">4</button>
+        <button type="button" onclick="appendPinDigit('5')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">5</button>
+        <button type="button" onclick="appendPinDigit('6')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">6</button>
+        <button type="button" onclick="appendPinDigit('7')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">7</button>
+        <button type="button" onclick="appendPinDigit('8')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">8</button>
+        <button type="button" onclick="appendPinDigit('9')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">9</button>
+        <button type="button" onclick="clearPinInput()" class="btn-kids py-2.5 rounded-xl bg-[#fdeeee] border-2 border-[#e06c75] text-sm text-[#9c3838] cursor-pointer uppercase">CANC</button>
+        <button type="button" onclick="appendPinDigit('0')" class="btn-kids py-2.5 rounded-xl bg-[#f4faff] border-2 border-[#bfe0fc] text-lg cursor-pointer">0</button>
+        <button type="button" onclick="verifyTeacherPin()" class="btn-kids py-2.5 rounded-xl bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-sm text-white cursor-pointer uppercase">OK</button>
+      </div>
+      <button type="button" onclick="closeTeacherPinModal()" class="btn-kids w-full py-2 rounded-xl bg-white border border-[#bfe0fc] text-xs cursor-pointer uppercase">ANNULLA</button>
+    </div>
+  </div>
+
+  <!-- TEACHER REGISTER MODAL -->
+  <div id="teacher-modal-backdrop" class="hidden fixed inset-0 z-50 bg-[#183a5a]/60 p-2 sm:p-4 flex items-center justify-center">
+    <div id="teacher-modal-card" class="bg-white rounded-[24px] border-2 border-[#bfe0fc] w-full max-w-5xl max-h-[92vh] overflow-y-auto p-4 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#e3f2fd] pb-3 mb-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl text-[#183a5a] uppercase">📊 REGISTRO CLASSE 3ª • UNIT 4</h2>
+          <p class="text-xs sm:text-sm text-[#1c7ed6] uppercase">STESSO FOGLIO GOOGLE DELLA CLASSE 3ª (NUOVO TAB AUTOMATICO).</p>
+        </div>
+        <button type="button" onclick="closeTeacherModal()" class="no-print btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-4 py-2 rounded-2xl text-sm cursor-pointer uppercase">✖️ CHIUDI</button>
+      </div>
+
+      <div class="no-print bg-[#f4faff] border-2 border-[#bfe0fc] rounded-2xl p-3.5 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-sm text-[#183a5a] uppercase">☁️ URL FOGLIO GOOGLE CLASSE 3ª (APPS SCRIPT):</span>
+          <span id="sheet-config-badge" class="text-xs px-2.5 py-0.5 rounded-lg bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] uppercase">ATTIVO</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="input-google-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-xl border-2 border-[#bfe0fc] bg-white text-xs sm:text-sm" style="text-transform:none;" />
+          <button type="button" onclick="saveGoogleSheetUrl()" class="btn-kids bg-[#40c057] border-b-[3px] border-[#2b8a3e] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">💾 SALVA URL</button>
+          <button type="button" onclick="testGoogleSheetConnection()" class="btn-kids bg-[#339af0] border-b-[3px] border-[#1c7ed6] text-white px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer uppercase">🧪 TEST</button>
+        </div>
+        <div id="sheet-test-feedback" class="hidden mt-2 text-xs px-3 py-1.5 rounded-xl uppercase"></div>
+      </div>
+
+      <div class="no-print flex flex-wrap items-center gap-2.5 mb-4">
+        <button type="button" onclick="exportClassCSV()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">📥 SCARICA EXCEL / CSV</button>
+        <button type="button" onclick="window.print()" class="btn-kids bg-[#339af0] border-b-[4px] border-[#1c7ed6] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">🖨️ STAMPA TABELLA</button>
+        <button type="button" onclick="clearAllClassRecords()" class="btn-kids bg-[#fa5252] border-b-[4px] border-[#c92a2a] text-white px-4 py-2.5 rounded-2xl text-sm cursor-pointer uppercase">🗑️ CANCELLA TUTTO</button>
+      </div>
+
+      <div class="overflow-x-auto border-2 border-[#bfe0fc] rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#e7f5ff] text-[#183a5a] border-b-2 border-[#bfe0fc] uppercase">
+              <th class="p-2.5">COGNOME</th><th class="p-2.5">NOME</th><th class="p-2.5">CLASSE</th>
+              <th class="p-2.5 text-center">LISTENING</th><th class="p-2.5 text-center">SPEAKING</th>
+              <th class="p-2.5 text-center">READING</th><th class="p-2.5 text-center">WRITING</th><th class="p-2.5 text-center">MEDIA</th>
+              <th class="no-print p-2.5 text-center">ELIMINA</th>
+            </tr>
+          </thead>
+          <tbody id="class-records-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const UNIT_NAME = 'Unit 4 - Classe 3ª';
+    const DEFAULT_GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwP8TgF8YIxZAURlnmqA00pPvDheuDcGFxCpBo-FSUciBvrzhTyOJI8yfgBskw7Obk/exec';
+    const DEFAULT_TEACHER_PIN = '2908';
+    const STORAGE_KEY = 'english_unit4_classe3_records_v1';
+    const STUDENT_PROFILE_KEY = 'english_pc_assigned_student_c3_v1';
+    const SHEET_URL_STORAGE_KEY = 'english_classe3_google_sheet_url';
+    const PIN_STORAGE_KEY = 'english_unit4_classe3_teacher_pin';
+
+    let lastSubmittedPayload = null;
+    let currentPinAction = 'REGISTER';
+    let teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+    let skillSummaries = {};
+    let listeningPlayState = {
+      1: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      2: { playsUsed: 0, maxPlays: 2, extraUnlocked: false },
+      3: { playsUsed: 0, maxPlays: 2, extraUnlocked: false }
+    };
+
+    function getGoogleSheetUrl() {
+      try { const s = localStorage.getItem(SHEET_URL_STORAGE_KEY); if (s && s.trim()) return s.trim(); } catch (e) {}
+      return DEFAULT_GOOGLE_SHEET_URL;
+    }
+    function getTeacherPin() {
+      try { const s = localStorage.getItem(PIN_STORAGE_KEY); if (s && s.trim()) return s.trim(); } catch (e) {}
+      return DEFAULT_TEACHER_PIN;
+    }
+    function saveAssignedStudentToPC(nome, cognome, classe) {
+      try { if (nome || cognome) localStorage.setItem(STUDENT_PROFILE_KEY, JSON.stringify({ nome, cognome, classe })); } catch (e) {}
+    }
+    function restoreAssignedStudentFromPC() {
+      try {
+        const raw = localStorage.getItem(STUDENT_PROFILE_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.nome) document.getElementById('input-nome').value = d.nome.toUpperCase();
+        if (d.cognome) document.getElementById('input-cognome').value = d.cognome.toUpperCase();
+        if (d.classe) document.getElementById('input-classe').value = d.classe.toUpperCase();
+        syncStudentInputs(false);
+      } catch (e) {}
+    }
+
+    function calculateGrade10(correct, total) { return total > 0 ? Math.round((correct / total) * 10) : 0; }
+    function getItalianGradeEvaluation(g) {
+      g = Number(g);
+      if (g <= 5) return { label: 'NON SUFFICIENTE', textColor: 'text-[#9c3838]', bgClass: 'bg-[#fdeeee]', borderClass: 'border-[#e06c75]' };
+      if (g === 6) return { label: 'SUFFICIENTE', textColor: 'text-[#8a6100]', bgClass: 'bg-[#fff9db]', borderClass: 'border-[#fcc419]' };
+      if (g === 7) return { label: 'DISCRETO', textColor: 'text-[#1c7ed6]', bgClass: 'bg-[#e7f5ff]', borderClass: 'border-[#339af0]' };
+      if (g === 8) return { label: 'BUONO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#e3f7ed]', borderClass: 'border-[#52b080]' };
+      if (g === 9) return { label: 'DISTINTO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#40c057]' };
+      return { label: 'OTTIMO', textColor: 'text-[#1b5e3c]', bgClass: 'bg-[#d3f9d8]', borderClass: 'border-[#2b8a3e]' };
+    }
+    function computeStudentAverage(rec) {
+      const vals = [rec.listening, rec.speaking, rec.reading, rec.writing].filter(v => v !== '' && v !== null && v !== undefined && !isNaN(Number(v))).map(Number);
+      return vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10 : null;
+    }
+    function normText(s) {
+      return String(s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.,!?;:]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    // =========================================================
+    // MOTORE AUDIO CON 3 FILE MP3 REALI (+ FALLBACK BROWSER)
+    // =========================================================
+    let speechRate = 1.0, isSlowMode = false, sequenceTimer = null, activeSpeakingBtn = null;
+    let britishVoice = null, currentUtterance = null, playToken = 0, sharedAudioCtx = null;
+    let activeMp3Audio = null;
+
+    const AUDIO_FILES = {
+      ex1All: 'audio/u4_ex1.mp3',
+      ex2Boy: 'audio/u4_ex2_boy.mp3',
+      ex3Girl: 'audio/u4_ex3_girl.mp3'
+    };
+
+    const MALE_VOICE_REGEX = /\b(male|daniel|george|arthur|oliver|ryan|thomas|harry|jack|james|william|charlie|alfie|fred|alex|david|mark|paul|richard|lee|rishi|aaron|gordon|reed|rocko)\b/i;
+    const FEMALE_VOICE_REGEX = /\b(female|libby|sonia|serena|kate|stephanie|martha|hazel|susan|amy|emma|fiona|samantha|karen|moira|tessa|zira|jenny|aria|michelle|ana|ava|allison|victoria)\b/i;
+
+    function findBestBritishFemaleVoice() {
+      try {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+        const en = voices.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('en'));
+        const nonMale = en.filter(v => !MALE_VOICE_REGEX.test(v.name || ''));
+        const pool = nonMale.length ? nonMale : (en.length ? en : voices);
+        pool.sort((a, b) => {
+          const score = v => {
+            const n = (v.name || '').toLowerCase(), l = (v.lang || '').toLowerCase().replace('_', '-');
+            let s = 0;
+            if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 200;
+            if (n.includes('enhanced') || n.includes('premium')) s += 150;
+            if (n.includes('google uk english female')) s += 140;
+            if (n.includes('libby') || n.includes('sonia') || n.includes('serena') || n.includes('kate')) s += 100;
+            if (FEMALE_VOICE_REGEX.test(n)) s += 60;
+            if (l === 'en-gb' || l.startsWith('en-gb-')) s += 50;
+            if (n.includes('desktop') || n.includes('espeak') || n.includes('compact')) s -= 120;
+            return s;
+          };
+          return score(b) - score(a);
+        });
+        return pool[0] || null;
+      } catch (e) { return null; }
+    }
+
+    try {
+      if ('speechSynthesis' in window) {
+        britishVoice = findBestBritishFemaleVoice();
+        if ('onvoiceschanged' in window.speechSynthesis) {
+          window.speechSynthesis.onvoiceschanged = () => { britishVoice = findBestBritishFemaleVoice(); };
+        }
+      }
+    } catch (e) {}
+
+    function stopSpeech() {
+      playToken++;
+      if (activeMp3Audio) {
+        try {
+          activeMp3Audio.onended = null;
+          activeMp3Audio.onerror = null;
+          activeMp3Audio.pause();
+          activeMp3Audio.currentTime = 0;
+        } catch (e) {}
+        activeMp3Audio = null;
+      }
+      try {
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+      if (activeSpeakingBtn) { activeSpeakingBtn.classList.remove('speaking-pulse'); activeSpeakingBtn = null; }
+    }
+
+    function stopAllSpeech() {
+      if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; }
+      stopSpeech();
+    }
+
+    function playMp3OrFallback(src, fallbackFn, btnElement = null, onDone = null) {
+      stopAllSpeech();
+      const token = playToken;
+      if (btnElement) { activeSpeakingBtn = btnElement; btnElement.classList.add('speaking-pulse'); }
+
+      try {
+        const audio = new Audio(src);
+        activeMp3Audio = audio;
+        audio.playbackRate = speechRate === 1.0 ? 1.0 : 0.85;
+
+        audio.onended = () => {
+          if (token !== playToken) return;
+          activeMp3Audio = null;
+          if (btnElement) btnElement.classList.remove('speaking-pulse');
+          if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+          if (onDone) onDone();
+        };
+
+        audio.onerror = () => {
+          if (token !== playToken) return;
+          activeMp3Audio = null;
+          if (fallbackFn) fallbackFn();
+          else {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+
+        const p = audio.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            if (token !== playToken) return;
+            activeMp3Audio = null;
+            if (fallbackFn) fallbackFn();
+          });
+        }
+      } catch (e) {
+        if (fallbackFn) fallbackFn();
+      }
+    }
+
+    function speakEnglish(text, btnElement = null, onDone = null) {
+      if (!text) { if (onDone) onDone(); return; }
+      stopSpeech();
+      const token = playToken;
+      if (btnElement) { activeSpeakingBtn = btnElement; btnElement.classList.add('speaking-pulse'); }
+      try {
+        if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
+        britishVoice = findBestBritishFemaleVoice() || britishVoice;
+        const utter = new SpeechSynthesisUtterance(String(text).trim());
+        currentUtterance = utter;
+        if (britishVoice) { utter.voice = britishVoice; utter.lang = britishVoice.lang || 'en-GB'; } else { utter.lang = 'en-GB'; }
+        utter.rate = speechRate === 1.0 ? 1.0 : 0.8;
+        utter.pitch = 1.04;
+        utter.onend = utter.onerror = () => {
+          currentUtterance = null;
+          if (token === playToken) {
+            if (btnElement) btnElement.classList.remove('speaking-pulse');
+            if (activeSpeakingBtn === btnElement) activeSpeakingBtn = null;
+            if (onDone) onDone();
+          }
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (e) { if (onDone) onDone(); }
+    }
+
+    function speakSingle(text, btnElement = null, onDone = null) {
+      if (sequenceTimer) { clearTimeout(sequenceTimer); sequenceTimer = null; }
+      speakEnglish(text, btnElement, onDone);
+    }
+
+    function speakSequence(phrases, pauseMs = 850) {
+      stopAllSpeech();
+      let idx = 0;
+      function next() {
+        if (idx >= phrases.length) return;
+        const t = phrases[idx++];
+        speakEnglish(t, null, () => {
+          sequenceTimer = setTimeout(next, pauseMs);
+        });
+      }
+      next();
+    }
+
+    function playPopSound() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+        if (!sharedAudioCtx) sharedAudioCtx = new Ctx();
+        if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+        const o = sharedAudioCtx.createOscillator(), g = sharedAudioCtx.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(520, sharedAudioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(760, sharedAudioCtx.currentTime + 0.08);
+        g.gain.setValueAtTime(0.08, sharedAudioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.09);
+        o.connect(g); g.connect(sharedAudioCtx.destination); o.start(); o.stop(sharedAudioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function toggleSpeechSpeed() {
+      isSlowMode = !isSlowMode; speechRate = isSlowMode ? 0.8 : 1.0;
+      const btn = document.getElementById('btn-speed');
+      btn.textContent = isSlowMode ? '🐢 0.8X' : '🔊 1.0X';
+      btn.className = isSlowMode
+        ? 'btn-kids bg-[#fdeeee] border-2 border-[#e06c75] text-[#9c3838] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase'
+        : 'btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-2.5 py-1.5 rounded-xl text-xs sm:text-sm cursor-pointer uppercase';
+      playPopSound();
+    }
+
+    // =========================================================
+    // PIN & CONTROLLO ASCOLTI
+    // =========================================================
+    function openTeacherPinModal(action = 'REGISTER') {
+      stopAllSpeech(); currentPinAction = action;
+      document.getElementById('pin-input').value = '';
+      document.getElementById('pin-error-msg').classList.add('hidden');
+      document.getElementById('pin-modal-backdrop').classList.remove('hidden');
+    }
+    function closeTeacherPinModal() { document.getElementById('pin-modal-backdrop').classList.add('hidden'); }
+    function appendPinDigit(d) { const i = document.getElementById('pin-input'); if (i.value.length < 8) i.value += d; playPopSound(); }
+    function clearPinInput() { document.getElementById('pin-input').value = ''; }
+    function verifyTeacherPin() {
+      if ((document.getElementById('pin-input').value || '').trim() === getTeacherPin()) {
+        closeTeacherPinModal();
+        if (currentPinAction.startsWith('UNLOCK_EX')) {
+          const n = Number(currentPinAction.replace('UNLOCK_EX', ''));
+          listeningPlayState[n].extraUnlocked = true; listeningPlayState[n].maxPlays = 3;
+          updateListeningAudioControls(n);
+        } else if (currentPinAction.startsWith('UNLOCK_SKILL_')) {
+          const sk = currentPinAction.replace('UNLOCK_SKILL_', '');
+          teacherUnlockedSkills[sk] = true; sessionSubmittedSkills[sk] = false;
+          updateHubCardsLockState(); openSkillCategory(sk);
+        } else { openTeacherModal(); }
+      } else { document.getElementById('pin-error-msg').classList.remove('hidden'); }
+    }
+    function updateListeningAudioControls(n) {
+      const st = listeningPlayState[n], btn = document.getElementById(`btn-play-ex${n}`);
+      if (!btn || !st) return;
+      const rem = Math.max(0, st.maxPlays - st.playsUsed);
+      btn.disabled = rem === 0;
+      const label = n === 1 ? 'ASCOLTA TUTTO' : n === 2 ? 'ASCOLTA LUI' : 'ASCOLTA LEI';
+      btn.innerHTML = rem > 0 ? `<span>🔊</span><span>${label} (${rem} RIMASTI)</span>` : `<span>🔇</span><span>TERMINATI</span>`;
+    }
+
+    // =========================================================
+    // NAVIGAZIONE E DATI ALUNNO
+    // =========================================================
+    function loadClassRecords() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch (e) { return []; } }
+    function isSkillSubmittedForCurrentStudent(sk) {
+      if (teacherUnlockedSkills[sk]) return false;
+      if (sessionSubmittedSkills[sk]) return true;
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      const rec = loadClassRecords().find(r => r.cognome === c && r.nome === n && r.classe === cl);
+      if (!rec) return false;
+      const v = rec[sk.toLowerCase()];
+      return v !== '' && v !== null && v !== undefined;
+    }
+    function updateHubCardsLockState() {
+      ['LISTENING', 'SPEAKING', 'READING', 'WRITING'].forEach(sk => {
+        const badge = document.getElementById(`hub-badge-${sk}`); if (!badge) return;
+        if (isSkillSubmittedForCurrentStudent(sk)) {
+          badge.textContent = '🔒 CONSEGNATA';
+          badge.className = 'bg-[#64748b] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase';
+        } else {
+          badge.textContent = 'APRI ➡️';
+          badge.className = 'bg-[#40c057] text-white text-xs sm:text-sm px-3 py-1.5 rounded-xl shrink-0 uppercase';
+        }
+      });
+    }
+    function syncStudentInputs(persist = true) {
+      const n = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const c = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const cl = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (persist) saveAssignedStudentToPC(n, c, cl);
+      const b = document.getElementById('student-badge');
+      if (n || c) { b.classList.remove('hidden'); b.classList.add('flex'); document.getElementById('student-badge-text').textContent = `${c} ${n} (${cl || '-'})`; }
+      if (n && c && cl) document.getElementById('hub-error').classList.add('hidden');
+      updateHubCardsLockState();
+    }
+    function getStudentInfo() {
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase();
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase();
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase();
+      if (!nome || !cognome || !classe) { document.getElementById('hub-error').classList.remove('hidden'); return null; }
+      return { nome, cognome, classe };
+    }
+    function hideAllMainViews() {
+      ['screen-hub', 'skill-section-listening', 'skill-section-speaking', 'skill-section-reading', 'skill-section-writing', 'screen-results', 'full-print-sheet']
+        .forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+    function goToSkillHub(focus = false) {
+      stopAllSpeech(); hideAllMainViews();
+      document.getElementById('screen-hub').classList.remove('hidden');
+      document.getElementById('active-skill-pill').classList.add('hidden');
+      document.getElementById('app-main-title').textContent = "UNIT 4: SPORTS & CAN / CAN'T";
+      updateHubCardsLockState();
+      if (focus) setTimeout(() => document.getElementById('input-nome').focus(), 50);
+    }
+    function openSkillCategory(sk) {
+      if (!getStudentInfo()) { goToSkillHub(true); return; }
+      if (isSkillSubmittedForCurrentStudent(sk)) { openTeacherPinModal(`UNLOCK_SKILL_${sk}`); return; }
+      stopAllSpeech(); hideAllMainViews();
+      document.getElementById('active-skill-pill').classList.remove('hidden');
+      document.getElementById('active-skill-pill').textContent = `🏠 ${sk} • CAMBIA`;
+      document.getElementById('app-main-title').textContent = `UNIT 4 (3ª) • ${sk}`;
+      document.getElementById(`skill-section-${sk.toLowerCase()}`).classList.remove('hidden');
+      if (sk === 'LISTENING') goToStep(1);
+      if (sk === 'SPEAKING') renderSpeakingSection();
+      if (sk === 'READING') renderReadingSection();
+      if (sk === 'WRITING') renderWritingSection();
+    }
+    function goToStep(stepNum) {
+      stopAllSpeech();
+      [1, 2].forEach(n => {
+        document.getElementById(`step-${n}`).classList.toggle('hidden', n !== stepNum);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        btn.className = n === stepNum
+          ? 'btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-[#339af0] border-[#1c7ed6] text-white cursor-pointer'
+          : 'btn-kids py-2.5 px-2 rounded-[22px] border-2 border-b-[5px] text-xs sm:text-base flex items-center justify-center gap-1.5 bg-white border-[#bfe0fc] text-[#183a5a] cursor-pointer';
+      });
+    }
+
+    // =========================================================
+    // 1. LISTENING (21 PUNTI TOTALI)
+    // =========================================================
+    const ex1Items = [
+      { id: 'horse', label: 'RIDE A HORSE', emoji: '🏇', correctNum: 6 },
+      { id: 'football', label: 'PLAY FOOTBALL', emoji: '⚽', correctNum: 4 },
+      { id: 'volleyball', label: 'PLAY VOLLEYBALL', emoji: '🏐', correctNum: 3 },
+      { id: 'bike', label: 'RIDE A BIKE', emoji: '🚲', correctNum: 5 },
+      { id: 'guitar', label: 'PLAY THE GUITAR', emoji: '🎸', correctNum: 1 },
+      { id: 'dance', label: 'DANCE', emoji: '🕺', correctNum: 8 },
+      { id: 'judo', label: 'DO JUDO', emoji: '🥋', correctNum: 7 },
+      { id: 'swim', label: 'SWIM', emoji: '🏊', correctNum: 2 },
+      { id: 'rollerblade', label: 'ROLLERBLADE', emoji: '🛼', correctNum: 9 }
+    ];
+    let ex1Answers = {}, ex1ActiveNum = 1;
+    function playAllEx1() {
+      const st = listeningPlayState[1]; if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(1);
+      playMp3OrFallback(
+        AUDIO_FILES.ex1All,
+        () => speakSequence([
+          'Play the guitar: one.', 'Swim: two.', 'Play volleyball: three.',
+          'Play football: four.', 'Ride a bike: five.', 'Ride a horse: six.',
+          'Do judo: seven.', 'Dance: eight.', 'Rollerblade: nine.'
+        ], 900),
+        document.getElementById('btn-play-ex1')
+      );
+    }
+    function renderEx1() {
+      document.getElementById('ex1-active-hint').textContent = `NUMERO ATTIVO: ${ex1ActiveNum}`;
+      const bar = document.getElementById('ex1-audio-bar'); bar.innerHTML = '';
+      for (let n = 1; n <= 9; n++) {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+        b.onclick = () => { ex1ActiveNum = n; playPopSound(); renderEx1(); };
+        b.className = `btn-kids py-2 rounded-xl border-2 text-sm cursor-pointer ${ex1ActiveNum === n ? 'bg-[#339af0] border-[#1c7ed6] text-white' : 'bg-white border-[#bfe0fc]'}`;
+        bar.appendChild(b);
+      }
+      const grid = document.getElementById('ex1-grid'); grid.innerHTML = '';
+      ex1Items.forEach(it => {
+        const val = ex1Answers[it.id];
+        const card = document.createElement('div');
+        card.onclick = () => {
+          Object.keys(ex1Answers).forEach(k => { if (ex1Answers[k] === ex1ActiveNum) delete ex1Answers[k]; });
+          ex1Answers[it.id] = ex1ActiveNum;
+          if (ex1ActiveNum < 9) ex1ActiveNum++;
+          playPopSound(); renderEx1();
+        };
+        card.className = `btn-kids rounded-2xl border-2 p-3 text-center cursor-pointer ${val ? 'bg-[#e3f7ed] border-[#52b080]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        card.innerHTML = `<div class="text-5xl mb-1">${it.emoji}</div><div class="text-xs sm:text-sm text-[#183a5a] mb-1">${it.label}</div><span class="inline-block px-3 py-1 rounded-lg text-sm ${val ? 'bg-[#40c057] text-white' : 'bg-white border border-dashed border-[#339af0] text-[#339af0]'}">${val || '?'}</span>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // Ordine casuale per Listening 2
+    const ex2Items = [
+      { id: 'dance', label: 'DANCE', emoji: '🕺', correct: 'CAN' },
+      { id: 'bike', label: 'RIDE A BIKE', emoji: '🚲', correct: 'CANT' },
+      { id: 'horse', label: 'RIDE A HORSE', emoji: '🏇', correct: 'CAN' },
+      { id: 'videogames', label: 'VIDEO GAMES', emoji: '🎮', correct: 'CAN' },
+      { id: 'swim', label: 'SWIM', emoji: '🏊', correct: 'CANT' },
+      { id: 'guitar', label: 'PLAY GUITAR', emoji: '🎸', correct: 'CAN' }
+    ];
+    let ex2Answers = {};
+    function playAllEx2() {
+      const st = listeningPlayState[2]; if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(2);
+      playMp3OrFallback(
+        AUDIO_FILES.ex2Boy,
+        () => speakSequence([
+          "He can play video games.", "He can play the guitar.", "He can't ride a bike.",
+          "He can dance.", "He can't swim.", "He can ride a horse."
+        ], 800),
+        document.getElementById('btn-play-ex2')
+      );
+    }
+    function renderEx2() {
+      const g = document.getElementById('ex2-grid'); g.innerHTML = '';
+      ex2Items.forEach(it => {
+        const ch = ex2Answers[it.id] || '';
+        const c = document.createElement('div');
+        c.className = `rounded-2xl border-2 p-2.5 text-center space-y-1.5 ${ch === 'CAN' ? 'bg-[#e3f7ed] border-[#52b080]' : ch === 'CANT' ? 'bg-[#fdeeee] border-[#e06c75]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        c.innerHTML = `<div class="text-4xl">${it.emoji}</div>
+          <div class="text-xs text-[#183a5a] uppercase">${it.label}</div>
+          <div class="flex justify-center gap-1.5">
+            <button type="button" onclick="ex2Answers['${it.id}']='CAN';playPopSound();renderEx2()" class="btn-kids w-10 h-10 rounded-xl border-2 text-base cursor-pointer ${ch === 'CAN' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">⭕</button>
+            <button type="button" onclick="ex2Answers['${it.id}']='CANT';playPopSound();renderEx2()" class="btn-kids w-10 h-10 rounded-xl border-2 text-base cursor-pointer ${ch === 'CANT' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">❌</button>
+          </div>`;
+        g.appendChild(c);
+      });
+    }
+
+    // Ordine casuale per Listening 3
+    const ex3Items = [
+      { id: 'football', label: 'FOOTBALL', emoji: '⚽', correct: 'CAN' },
+      { id: 'rollerblade', label: 'ROLLERBLADE', emoji: '🛼', correct: 'CANT' },
+      { id: 'swim', label: 'SWIM', emoji: '🏊', correct: 'CAN' },
+      { id: 'judo', label: 'DO JUDO', emoji: '🥋', correct: 'CAN' },
+      { id: 'horse', label: 'RIDE A HORSE', emoji: '🏇', correct: 'CANT' },
+      { id: 'volleyball', label: 'VOLLEYBALL', emoji: '🏐', correct: 'CANT' }
+    ];
+    let ex3Answers = {};
+    function playAllEx3() {
+      const st = listeningPlayState[3]; if (st.playsUsed >= st.maxPlays) return;
+      st.playsUsed++; updateListeningAudioControls(3);
+      playMp3OrFallback(
+        AUDIO_FILES.ex3Girl,
+        () => speakSequence([
+          "She can swim.", "She can't ride a horse.", "She can't play volleyball.",
+          "She can play football.", "She can do judo.", "She can't rollerblade."
+        ], 800),
+        document.getElementById('btn-play-ex3')
+      );
+    }
+    function renderEx3() {
+      const g = document.getElementById('ex3-grid'); g.innerHTML = '';
+      ex3Items.forEach(it => {
+        const ch = ex3Answers[it.id] || '';
+        const c = document.createElement('div');
+        c.className = `rounded-2xl border-2 p-2.5 text-center space-y-1.5 ${ch === 'CAN' ? 'bg-[#e3f7ed] border-[#52b080]' : ch === 'CANT' ? 'bg-[#fdeeee] border-[#e06c75]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        c.innerHTML = `<div class="text-4xl">${it.emoji}</div>
+          <div class="text-xs text-[#183a5a] uppercase">${it.label}</div>
+          <div class="flex justify-center gap-1.5">
+            <button type="button" onclick="ex3Answers['${it.id}']='CAN';playPopSound();renderEx3()" class="btn-kids w-10 h-10 rounded-xl border-2 text-base cursor-pointer ${ch === 'CAN' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">⭕</button>
+            <button type="button" onclick="ex3Answers['${it.id}']='CANT';playPopSound();renderEx3()" class="btn-kids w-10 h-10 rounded-xl border-2 text-base cursor-pointer ${ch === 'CANT' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">❌</button>
+          </div>`;
+        g.appendChild(c);
+      });
+    }
+
+    function submitListeningTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0;
+      const r1 = ex1Items.map(it => {
+        const given = ex1Answers[it.id] || '-';
+        const ok = Number(given) === it.correctNum; if (ok) s1++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.label}: ${given}${ok ? '' : ` (${it.correctNum})`}</div>`;
+      }).join('');
+      const lbl = v => v === 'CAN' ? '⭕ CAN' : v === 'CANT' ? "❌ CAN'T" : '-';
+      let s2 = 0;
+      const r2 = ex2Items.map(it => {
+        const given = ex2Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s2++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.label}: ${lbl(given)}${ok ? '' : ` (${lbl(it.correct)})`}</div>`;
+      }).join('');
+      let s3 = 0;
+      const r3 = ex3Items.map(it => {
+        const given = ex3Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s3++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.label}: ${lbl(given)}${ok ? '' : ` (${lbl(it.correct)})`}</div>`;
+      }).join('');
+      const tot = s1 + s2 + s3, max = 9 + 6 + 6;
+      skillSummaries.LISTENING = `1. SPORTS: ${s1}/9 • 2. HE: ${s2}/6 • 3. SHE: ${s3}/6`;
+      const reviewHtml = `
+        <div class="review-block"><div class="review-block-title">1. SPORTS (${s1}/9)</div><div class="review-grid-3">${r1}</div></div>
+        <div class="review-block"><div class="review-block-title">2. HE CAN / CAN'T (${s2}/6)</div><div class="review-grid-3">${r2}</div></div>
+        <div class="review-block"><div class="review-block-title">3. SHE CAN / CAN'T (${s3}/6)</div><div class="review-grid-3">${r3}</div></div>`;
+      renderFinalResultsScreen({ student, abilita: 'LISTENING', votoDecimi: calculateGrade10(tot, max), evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)), totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml });
+    }
+
+    // =========================================================
+    // 2. SPEAKING (18 DOMANDE)
+    // =========================================================
+    const speakingQuestions = [
+      'Where are the children?', 'Are they in the kitchen?', 'Can the girl play volleyball?',
+      'Can the girl dance?', 'Can the boy ride a horse?', 'Can the boy do judo?',
+      'What sports can they do?', 'Can they play the guitar?', 'Can they rollerblade?',
+      'How do you know?', 'Can you rollerblade?', 'Can you rollerblade well?',
+      'Has the girl got short hair?', 'Has the boy got glasses?',
+      'Name the school things you can see.', 'Where is the pencil case?',
+      'Are they happy?', 'Can they play video games?'
+    ];
+    let speakingGrades = {};
+    function playAllSpeakingQuestions() { speakSequence(speakingQuestions, 1000); }
+    function renderSpeakingSection() {
+      document.getElementById('speaking-live-counter').textContent = `${Object.keys(speakingGrades).length} / 18 VALUTATE`;
+      const list = document.getElementById('speaking-questions-list'); list.innerHTML = '';
+      speakingQuestions.forEach((q, idx) => {
+        const g = speakingGrades[idx];
+        const row = document.createElement('div');
+        row.className = `rounded-2xl border-2 p-3 flex items-center justify-between gap-2 ${g === true ? 'bg-[#e3f7ed] border-[#52b080]' : g === false ? 'bg-[#fdeeee] border-[#e06c75]' : 'bg-[#f8fbff] border-[#bfe0fc]'}`;
+        row.innerHTML = `<div class="text-sm sm:text-base text-[#183a5a]">${idx + 1}. ${q}</div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="speakSingle('${q.replace(/'/g, "\\'")}', this)" class="btn-kids bg-[#339af0] text-white px-2.5 py-1 rounded-xl text-xs cursor-pointer">🔊</button>
+            <button type="button" onclick="speakingGrades[${idx}]=true;playPopSound();renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === true ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">OK</button>
+            <button type="button" onclick="speakingGrades[${idx}]=false;playPopSound();renderSpeakingSection()" class="btn-kids px-2.5 py-1 rounded-xl border-2 text-xs cursor-pointer ${g === false ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">NO</button>
+          </div>`;
+        list.appendChild(row);
+      });
+    }
+    function submitSpeakingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let tot = 0;
+      const rSp = speakingQuestions.map((q, idx) => {
+        const ok = speakingGrades[idx] === true;
+        const status = speakingGrades[idx] === true ? 'OK' : (speakingGrades[idx] === false ? 'NO' : '-');
+        if (ok) tot++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${idx + 1}. ${q} [${status}]</div>`;
+      }).join('');
+      const max = speakingQuestions.length;
+      skillSummaries.SPEAKING = `RISPOSTE ORALI CORRETTE: ${tot} / ${max}`;
+      const reviewHtml = `<div class="review-block"><div class="review-block-title">SPEAKING (${tot}/${max})</div><div class="review-grid-2">${rSp}</div></div>`;
+      renderFinalResultsScreen({ student, abilita: 'SPEAKING', votoDecimi: calculateGrade10(tot, max), evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)), totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml });
+    }
+
+    // =========================================================
+    // 3. READING (23 PUNTI TOTALI)
+    // =========================================================
+    const sportOptions = [
+      'play video games', 'play the guitar', 'ride a bike', 'dance', 'swim',
+      'ride a horse', 'play volleyball', 'play football', 'do judo', 'rollerblade'
+    ];
+    const readEx1Items = [
+      { id: 1, emoji: '🚲', correct: 'ride a bike' },
+      { id: 2, emoji: '🏇', correct: 'ride a horse' },
+      { id: 3, emoji: '⚽', correct: 'play football' },
+      { id: 4, emoji: '🏐', correct: 'play volleyball' },
+      { id: 5, emoji: '🥋', correct: 'do judo' },
+      { id: 6, emoji: '🛼', correct: 'rollerblade' },
+      { id: 7, emoji: '🎮', correct: 'play video games' },
+      { id: 8, emoji: '🏊', correct: 'swim' },
+      { id: 9, emoji: '🎸', correct: 'play the guitar' },
+      { id: 10, emoji: '🕺', correct: 'dance' }
+    ];
+    let readEx1Answers = {};
+    let readEx1SelectedAction = null;
+
+    function selectReadEx1Action(action) {
+      readEx1SelectedAction = (readEx1SelectedAction === action) ? null : action;
+      playPopSound();
+      renderReadingSection();
+    }
+
+    function assignReadEx1Action(itemId) {
+      if (readEx1SelectedAction) {
+        Object.keys(readEx1Answers).forEach(k => {
+          if (readEx1Answers[k] === readEx1SelectedAction) delete readEx1Answers[k];
+        });
+        readEx1Answers[itemId] = readEx1SelectedAction;
+        readEx1SelectedAction = null;
+      } else if (readEx1Answers[itemId]) {
+        delete readEx1Answers[itemId];
+      }
+      playPopSound();
+      renderReadingSection();
+    }
+
+    const readEx2Items = [
+      { id: 1, q: 'Can you play the guitar?', correct: 'e' },
+      { id: 2, q: 'Can he dance?', correct: 'b' },
+      { id: 3, q: 'Can she do judo?', correct: 'c' },
+      { id: 4, q: 'Can they play volleyball?', correct: 'd' },
+      { id: 5, q: 'Can you play video games?', correct: 'a' }
+    ];
+    let readEx2Answers = {};
+
+    const readEx3Items = [
+      { id: 1, text: 'Emily can play volleyball well.', correct: 'T' },
+      { id: 2, text: 'Alan can rollerblade very well.', correct: 'T' },
+      { id: 3, text: 'Alan can swim and play video games too.', correct: 'F' },
+      { id: 4, text: "Lucy can't play the guitar or ride a horse.", correct: 'F' },
+      { id: 5, text: 'Lucy can play football.', correct: 'T' },
+      { id: 6, text: "Emily can't dance.", correct: 'F' },
+      { id: 7, text: 'Emily can ride a bike very well.', correct: 'T' },
+      { id: 8, text: 'Emily, Alan and Lucy can do judo.', correct: 'F' }
+    ];
+    let readEx3Answers = {};
+
+    function renderReadingSection() {
+      const btnBar = document.getElementById('read-ex1-buttons');
+      if (btnBar) {
+        btnBar.innerHTML = '';
+        sportOptions.forEach(action => {
+          const isUsed = Object.values(readEx1Answers).includes(action);
+          const isSelected = readEx1SelectedAction === action;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = action.toUpperCase();
+          b.onclick = () => selectReadEx1Action(action);
+          b.className = `btn-kids px-3.5 py-2 rounded-xl border-2 text-xs sm:text-sm cursor-pointer uppercase ${
+            isSelected
+              ? 'bg-[#339af0] border-[#1c7ed6] text-white scale-105'
+              : isUsed
+                ? 'bg-[#e3f7ed] border-[#52b080] text-[#1b5e3c] opacity-65'
+                : 'bg-white border-[#bfe0fc] text-[#183a5a] hover:bg-[#e7f5ff]'
+          }`;
+          btnBar.appendChild(b);
+        });
+      }
+
+      const l1 = document.getElementById('read-ex1-list');
+      l1.innerHTML = '';
+      readEx1Items.forEach(it => {
+        const val = readEx1Answers[it.id] || '';
+        const div = document.createElement('div');
+        div.onclick = () => assignReadEx1Action(it.id);
+        div.className = `btn-kids rounded-2xl border-2 p-4 text-center flex flex-col items-center justify-between gap-2 cursor-pointer min-h-[165px] ${
+          val
+            ? 'bg-[#e3f7ed] border-[#52b080]'
+            : readEx1SelectedAction
+              ? 'bg-[#fff9db] border-[#fcc419] border-dashed'
+              : 'bg-[#f8fbff] border-[#bfe0fc]'
+        }`;
+        div.innerHTML = `
+          <div class="text-xs sm:text-sm text-[#1c7ed6]">N. ${it.id}</div>
+          <div class="text-6xl sm:text-7xl leading-none my-1">${it.emoji}</div>
+          <div class="w-full px-2 py-1.5 rounded-xl text-xs sm:text-sm uppercase ${
+            val ? 'bg-[#40c057] text-white' : 'bg-white border border-dashed border-[#339af0] text-[#339af0]'
+          }">${val ? val : 'CLICCA QUI'}</div>
+        `;
+        l1.appendChild(div);
+      });
+
+      const l2 = document.getElementById('read-ex2-list'); l2.innerHTML = '';
+      readEx2Items.forEach(it => {
+        const val = readEx2Answers[it.id] || '';
+        const div = document.createElement('div');
+        div.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2';
+        div.innerHTML = `<span class="text-sm text-[#183a5a]"><strong>${it.id}.</strong> ${it.q}</span>
+          <select onchange="readEx2Answers[${it.id}]=this.value;playPopSound()" class="px-3 py-1.5 rounded-xl border-2 border-[#339af0] bg-white text-sm uppercase cursor-pointer">
+            <option value="">-</option>
+            ${['a','b','c','d','e'].map(ch => `<option value="${ch}" ${val === ch ? 'selected' : ''}>${ch.toUpperCase()}</option>`).join('')}
+          </select>`;
+        l2.appendChild(div);
+      });
+
+      const l3 = document.getElementById('read-ex3-list'); l3.innerHTML = '';
+      readEx3Items.forEach(it => {
+        const ch = readEx3Answers[it.id] || '';
+        const div = document.createElement('div');
+        div.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2';
+        div.innerHTML = `<span class="text-xs sm:text-sm text-[#183a5a]"><strong>${it.id}.</strong> ${it.text}</span>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="readEx3Answers[${it.id}]='T';playPopSound();renderReadingSection()" class="btn-kids w-9 h-9 rounded-xl border-2 text-sm cursor-pointer ${ch === 'T' ? 'bg-[#40c057] border-[#2b8a3e] text-white' : 'bg-white border-[#bfe0fc]'}">T</button>
+            <button type="button" onclick="readEx3Answers[${it.id}]='F';playPopSound();renderReadingSection()" class="btn-kids w-9 h-9 rounded-xl border-2 text-sm cursor-pointer ${ch === 'F' ? 'bg-[#fa5252] border-[#c92a2a] text-white' : 'bg-white border-[#bfe0fc]'}">F</button>
+          </div>`;
+        l3.appendChild(div);
+      });
+    }
+
+    function submitReadingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0;
+      const r1 = readEx1Items.map(it => {
+        const given = readEx1Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s1++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} N.${it.id}: ${given}${ok ? '' : ` (${it.correct})`}</div>`;
+      }).join('');
+      let s2 = 0;
+      const r2 = readEx2Items.map(it => {
+        const given = readEx2Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s2++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.id}: ${given.toUpperCase()}${ok ? '' : ` (${it.correct.toUpperCase()})`}</div>`;
+      }).join('');
+      let s3 = 0;
+      const r3 = readEx3Items.map(it => {
+        const given = readEx3Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s3++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.id}: ${given}${ok ? '' : ` (${it.correct})`}</div>`;
+      }).join('');
+      const tot = s1 + s2 + s3, max = 10 + 5 + 8;
+      skillSummaries.READING = `1. SPORTS: ${s1}/10 • 2. MATCH: ${s2}/5 • 3. T/F: ${s3}/8`;
+      const reviewHtml = `
+        <div class="review-block"><div class="review-block-title">1. READ AND MATCH (${s1}/10)</div><div class="review-grid-2">${r1}</div></div>
+        <div class="review-block"><div class="review-block-title">2. Q/A MATCH (${s2}/5)</div><div class="review-grid-5">${r2}</div></div>
+        <div class="review-block"><div class="review-block-title">3. EMILY T/F (${s3}/8)</div><div class="review-grid-2">${r3}</div></div>`;
+      renderFinalResultsScreen({ student, abilita: 'READING', votoDecimi: calculateGrade10(tot, max), evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)), totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml });
+    }
+
+    // =========================================================
+    // 4. WRITING (22 PUNTI TOTALI)
+    // =========================================================
+    const writeEx1Items = [
+      { id: 'laura', name: 'Laura', emoji1: '🏊 ✓', emoji2: '🎸 ✗', placeholder: "She can swim but she can't play the guitar.", expected: "She can swim but she can't play the guitar" },
+      { id: 'logan', name: 'Logan', emoji1: '🏇 ✗', emoji2: '⚽ ✓', placeholder: "He can't ride a horse but he can play football.", expected: "He can't ride a horse but he can play football" },
+      { id: 'janet', name: 'Janet', emoji1: '🕺 ✗', emoji2: '🥋 ✓', placeholder: "She can't dance but she can do judo.", expected: "She can't dance but she can do judo" },
+      { id: 'lucas', name: 'Lucas and Daniel', emoji1: '🛼 ✗', emoji2: '🚲 ✓', placeholder: "They can't rollerblade but they can ride a bike.", expected: "They can't rollerblade but they can ride a bike" }
+    ];
+    let writeEx1Answers = {};
+
+    const writeEx2Items = [
+      'Can you ride a horse?', 'Can you do judo?', 'Can you play volleyball?',
+      'Can you dance?', 'Can you rollerblade?', 'Can you swim?',
+      'Can you play football?', 'Can you play the guitar?', 'Can you ride a bike?',
+      'Can you play video games?'
+    ];
+    let writeEx2Answers = {};
+
+    const writeEx3Items = [
+      { id: 1, q: 'Can Robin play the guitar?', correct: 'b' },
+      { id: 2, q: 'Can you ride a horse?', correct: 'a' },
+      { id: 3, q: 'Can Marian play volleyball?', correct: 'd' },
+      { id: 4, q: 'Can Friar Tuck and Marian dance?', correct: 'c' },
+      { id: 5, q: 'Can the king rollerblade?', correct: 'f' },
+      { id: 6, q: "What's your favourite sport Christopher?", correct: 'g' },
+      { id: 7, q: 'Can you play video games?', correct: 'h' },
+      { id: 8, q: 'Where can you play football?', correct: 'e' }
+    ];
+    let writeEx3Answers = {};
+
+    function renderWritingSection() {
+      const w1 = document.getElementById('write-ex1-list'); w1.innerHTML = '';
+      writeEx1Items.forEach(it => {
+        const div = document.createElement('div');
+        div.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-4 space-y-3';
+        div.innerHTML = `
+          <div class="text-lg sm:text-xl text-[#845ef7] uppercase text-center">${it.name}</div>
+          <div class="flex items-center justify-center gap-6 py-2 bg-white rounded-2xl border border-[#e3f2fd]">
+            <div class="flex items-center gap-1.5 text-5xl sm:text-6xl leading-none">${it.emoji1.split(' ')[0]}<span class="text-3xl sm:text-4xl ${it.emoji1.includes('✓') ? 'text-[#2b8a3e]' : 'text-[#c92a2a]'}">${it.emoji1.split(' ')[1]}</span></div>
+            <div class="flex items-center gap-1.5 text-5xl sm:text-6xl leading-none">${it.emoji2.split(' ')[0]}<span class="text-3xl sm:text-4xl ${it.emoji2.includes('✓') ? 'text-[#2b8a3e]' : 'text-[#c92a2a]'}">${it.emoji2.split(' ')[1]}</span></div>
+          </div>
+          <input type="text" value="${(writeEx1Answers[it.id] || '').replace(/"/g, '&quot;')}" oninput="writeEx1Answers['${it.id}']=this.value" placeholder="Scrivi la frase in inglese..." class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#bfe0fc] bg-white text-sm sm:text-base" />`;
+        w1.appendChild(div);
+      });
+
+      const w2 = document.getElementById('write-ex2-list'); w2.innerHTML = '';
+      writeEx2Items.forEach((q, idx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 space-y-1.5';
+        div.innerHTML = `<div class="text-sm text-[#183a5a]"><strong>${idx + 1}.</strong> ${q}</div>
+          <input type="text" value="${(writeEx2Answers[idx] || '').replace(/"/g, '&quot;')}" oninput="writeEx2Answers[${idx}]=this.value" placeholder="Yes, I can ... well / No, I can't ... at all" class="w-full px-3 py-2 rounded-xl border-2 border-[#bfe0fc] bg-white text-sm" />`;
+        w2.appendChild(div);
+      });
+
+      const w3 = document.getElementById('write-ex3-list'); w3.innerHTML = '';
+      writeEx3Items.forEach(it => {
+        const val = writeEx3Answers[it.id] || '';
+        const div = document.createElement('div');
+        div.className = 'bg-[#f8fbff] border-2 border-[#bfe0fc] rounded-2xl p-3 flex items-center justify-between gap-2';
+        div.innerHTML = `<span class="text-sm text-[#183a5a]"><strong>${it.id}.</strong> ${it.q}</span>
+          <select onchange="writeEx3Answers[${it.id}]=this.value;playPopSound()" class="px-3 py-1.5 rounded-xl border-2 border-[#9775fa] bg-white text-sm uppercase cursor-pointer">
+            <option value="">-</option>
+            ${['a','b','c','d','e','f','g','h'].map(ch => `<option value="${ch}" ${val === ch ? 'selected' : ''}>${ch.toUpperCase()}</option>`).join('')}
+          </select>`;
+        w3.appendChild(div);
+      });
+    }
+
+    function submitWritingTest() {
+      const student = getStudentInfo(); if (!student) return;
+      let s1 = 0;
+      const r1 = writeEx1Items.map(it => {
+        const given = (writeEx1Answers[it.id] || '').trim();
+        const ok = normText(given) === normText(it.expected); if (ok) s1++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.name}: ${given || '-'}${ok ? '' : ` (${it.expected})`}</div>`;
+      }).join('');
+
+      let s2 = 0;
+      const r2 = writeEx2Items.map((q, idx) => {
+        const given = (writeEx2Answers[idx] || '').trim();
+        const n = normText(given);
+        const ok = n.includes('can') && (n.includes('very well') || n.includes('well') || n.includes('at all'));
+        if (ok) s2++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${idx + 1}: ${given || '-'}</div>`;
+      }).join('');
+
+      let s3 = 0;
+      const r3 = writeEx3Items.map(it => {
+        const given = writeEx3Answers[it.id] || '-';
+        const ok = given === it.correct; if (ok) s3++;
+        return `<div class="review-item-pill ${ok ? 'ok' : 'ko'}">${ok ? '✅' : '❌'} ${it.id}: ${given.toUpperCase()}${ok ? '' : ` (${it.correct.toUpperCase()})`}</div>`;
+      }).join('');
+
+      const tot = s1 + s2 + s3, max = 4 + 10 + 8;
+      skillSummaries.WRITING = `1. SENTENCES: ${s1}/4 • 2. WELL/AT ALL: ${s2}/10 • 3. MATCH: ${s3}/8`;
+      const reviewHtml = `
+        <div class="review-block"><div class="review-block-title">1. WRITE SENTENCES (${s1}/4)</div><div class="review-grid-2">${r1}</div></div>
+        <div class="review-block"><div class="review-block-title">2. VERY WELL / WELL / AT ALL (${s2}/10)</div><div class="review-grid-2">${r2}</div></div>
+        <div class="review-block"><div class="review-block-title">3. MATCH (${s3}/8)</div><div class="review-grid-2">${r3}</div></div>`;
+      renderFinalResultsScreen({ student, abilita: 'WRITING', votoDecimi: calculateGrade10(tot, max), evaluation: getItalianGradeEvaluation(calculateGrade10(tot, max)), totalCorrect: tot, maxScore: max, errorsCount: max - tot, reviewHtml });
+    }
+
+    // =========================================================
+    // SALVATAGGIO, STAMPA E GOOGLE FOGLI
+    // =========================================================
+    function saveStudentSkillGrade({ cognome, nome, classe, abilita, votoDecimi, reviewHtml = '' }) {
+      const records = loadClassRecords();
+      const idx = records.findIndex(r => r.cognome === cognome && r.nome === nome && r.classe === classe);
+      let rec = idx >= 0 ? records[idx] : { cognome, nome, classe, listening: '', speaking: '', reading: '', writing: '', mediaTotale: null, details: {} };
+      if (!rec.details) rec.details = {};
+      rec[abilita.toLowerCase()] = votoDecimi;
+      if (reviewHtml) rec.details[abilita] = reviewHtml;
+      rec.mediaTotale = computeStudentAverage(rec);
+      if (idx >= 0) records[idx] = rec; else records.push(rec);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      return rec;
+    }
+
+    function openFullPrintSheet() {
+      stopAllSpeech();
+      const nome = (document.getElementById('input-nome').value || '').trim().toUpperCase() || '____________';
+      const cognome = (document.getElementById('input-cognome').value || '').trim().toUpperCase() || '____________';
+      const classe = (document.getElementById('input-classe').value || '').trim().toUpperCase() || '____';
+      const rec = loadClassRecords().find(r => r.cognome === cognome && r.nome === nome && r.classe === classe) || { listening: '', speaking: '', reading: '', writing: '', details: {} };
+      const media = computeStudentAverage(rec);
+      const today = new Date().toLocaleDateString('it-IT');
+      const fmt = v => (v !== '' && v !== null && v !== undefined) ? `${v} / 10 (${getItalianGradeEvaluation(v).label})` : 'NON SVOLTA';
+      const toCompact = html => (html || '').replace(/review-block-title/g, 'fp-ex-title').replace(/review-block/g, 'fp-ex-group').replace(/review-grid-2/g, 'fp-grid-2').replace(/review-grid-3/g, 'fp-grid-3').replace(/review-grid-5/g, 'fp-grid-5').replace(/review-item-pill/g, 'fp-pill');
+      const skillCard = (icon, sk, votoVal) => `<div class="fp-skill-card"><div class="fp-skill-header"><span>${icon} ${sk}</span><span class="text-[#1c7ed6]">${fmt(votoVal)}</span></div>${(rec.details && rec.details[sk]) ? toCompact(rec.details[sk]) : `<div class="text-xs text-[#64748b] uppercase">${skillSummaries[sk] || 'NON SVOLTA'}</div>`}</div>`;
+
+      const sheet = document.getElementById('full-print-sheet');
+      sheet.innerHTML = `
+        <div class="no-print flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b-2 border-[#e3f2fd]">
+          <button type="button" onclick="goToSkillHub()" class="btn-kids bg-[#f4faff] border-2 border-[#bfe0fc] text-[#183a5a] px-4 py-2 rounded-xl text-sm cursor-pointer uppercase">⬅️ TORNA AL MENU</button>
+          <button type="button" onclick="window.print()" class="btn-kids bg-[#40c057] border-b-[4px] border-[#2b8a3e] text-white px-5 py-2 rounded-xl text-sm cursor-pointer uppercase">🖨️ STAMPA SCHEDA</button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between border-b-2 border-[#bfe0fc] pb-2 mb-2">
+          <div><div class="text-[11px] text-[#1c7ed6] uppercase">INGLESE • CLASSE 3ª PRIMARIA</div><h2 class="text-lg sm:text-xl text-[#183a5a] uppercase">SCHEDA COMPLETA • UNIT 4: SPORTS &amp; CAN / CAN'T</h2></div>
+          <div class="text-right text-xs text-[#183a5a] uppercase">DATA: ${today}</div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 bg-[#f4faff] border border-[#bfe0fc] rounded-xl p-2 text-xs uppercase mb-2">
+          <div><strong>COGNOME:</strong> ${cognome}</div><div><strong>NOME:</strong> ${nome}</div><div><strong>CLASSE:</strong> ${classe}</div>
+        </div>
+        ${skillCard('🎧', 'LISTENING', rec.listening)}
+        ${skillCard('🗣️', 'SPEAKING', rec.speaking)}
+        ${skillCard('📖', 'READING', rec.reading)}
+        ${skillCard('✏️', 'WRITING', rec.writing)}
+        <div class="bg-[#e3f7ed] border-2 border-[#52b080] rounded-xl p-3 uppercase space-y-3 mt-2">
+          <div class="text-base text-[#1b5e3c] flex justify-between"><span><strong>MEDIA COMPLESSIVA:</strong> ${media !== null ? `${media} / 10` : '—'}</span><span class="text-xs">${cognome} ${nome} (${classe})</span></div>
+          <div class="grid grid-cols-2 gap-6 pt-2 text-xs text-[#1b5e3c]"><div>FIRMA DOCENTE: _________________________</div><div>FIRMA GENITORI: _________________________</div></div>
+        </div>`;
+      hideAllMainViews(); sheet.classList.remove('hidden');
+    }
+
+    function renderFinalResultsScreen({ student, abilita, votoDecimi, evaluation, totalCorrect, maxScore, errorsCount, reviewHtml }) {
+      sessionSubmittedSkills[abilita] = true; teacherUnlockedSkills[abilita] = false;
+      const updated = saveStudentSkillGrade({ cognome: student.cognome, nome: student.nome, classe: student.classe, abilita, votoDecimi, reviewHtml });
+      updateHubCardsLockState();
+      document.getElementById('student-summary-banner').innerHTML = `<div><strong>ALUNNO:</strong> ${student.cognome} ${student.nome}</div><div><strong>CLASSE:</strong> ${student.classe} • <strong>ABILITÀ:</strong> ${abilita}</div>`;
+      const gb = document.getElementById('final-grade-box');
+      gb.className = `md:col-span-6 ${evaluation.bgClass} border-2 ${evaluation.borderClass} rounded-2xl p-4 flex flex-col items-center justify-center text-center`;
+      document.getElementById('final-grade-value').className = `text-3xl sm:text-4xl ${evaluation.textColor} mt-0.5`;
+      document.getElementById('final-grade-value').textContent = `${votoDecimi} / 10`;
+      document.getElementById('final-grade-label').className = `text-xl sm:text-2xl ${evaluation.textColor} uppercase mt-0.5`;
+      document.getElementById('final-grade-label').textContent = evaluation.label;
+      document.getElementById('final-raw-errors').textContent = `${totalCorrect} SU ${maxScore} PUNTI • ${errorsCount} ERRORI`;
+      document.getElementById('detailed-review').innerHTML = reviewHtml;
+      hideAllMainViews(); document.getElementById('screen-results').classList.remove('hidden');
+      lastSubmittedPayload = {
+        unit: UNIT_NAME, cognome: updated.cognome, nome: updated.nome, classe: updated.classe, abilita,
+        listening: updated.listening !== '' ? updated.listening : '',
+        speaking: updated.speaking !== '' ? updated.speaking : '',
+        reading: updated.reading !== '' ? updated.reading : '',
+        writing: updated.writing !== '' ? updated.writing : '',
+        mediaTotale: updated.mediaTotale !== null ? updated.mediaTotale : ''
+      };
+      sendResultsToGoogleSheet(lastSubmittedPayload);
+    }
+
+    async function sendResultsToGoogleSheet(payload) {
+      const textEl = document.getElementById('cloud-sync-text');
+      const url = getGoogleSheetUrl();
+      if (!url) {
+        textEl.textContent = '💾 SALVATO IN LOCALE. CONFIGURA L\'URL DEL FOGLIO CLASSE 3ª NELL\'AREA DOCENTE (🔐).';
+        return;
+      }
+      try {
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+        textEl.textContent = `✅ VOTO DI ${payload.abilita} (${UNIT_NAME}) INVIATO AL FOGLIO GOOGLE!`;
+      } catch (e) {
+        textEl.textContent = '⚠️ OFFLINE: SALVATO IN MEMORIA LOCALE.';
+        document.getElementById('btn-retry-sync').classList.remove('hidden');
+      }
+    }
+    function retryLastCloudSync() { if (lastSubmittedPayload) sendResultsToGoogleSheet(lastSubmittedPayload); }
+    function saveGoogleSheetUrl() {
+      const u = (document.getElementById('input-google-sheet-url').value || '').trim();
+      if (u) localStorage.setItem(SHEET_URL_STORAGE_KEY, u);
+      const b = document.getElementById('sheet-config-badge');
+      b.textContent = u ? 'ATTIVO' : 'DA CONFIGURARE';
+      b.className = u ? 'text-xs px-2.5 py-0.5 rounded-lg bg-[#e3f7ed] border border-[#52b080] text-[#1b5e3c] uppercase' : 'text-xs px-2.5 py-0.5 rounded-lg bg-[#fff9db] border border-[#fcc419] text-[#8a6100] uppercase';
+      const el = document.getElementById('sheet-test-feedback');
+      el.textContent = '✅ URL SALVATO!'; el.classList.remove('hidden');
+    }
+    async function testGoogleSheetConnection() {
+      await sendResultsToGoogleSheet({ unit: UNIT_NAME, cognome: 'TEST', nome: 'CONNESSIONE', classe: '3A', abilita: 'TEST', listening: 10, speaking: 10, reading: 10, writing: 10, mediaTotale: 10 });
+      const el = document.getElementById('sheet-test-feedback');
+      el.textContent = '✅ RIGA DI TEST INVIATA A ' + UNIT_NAME; el.classList.remove('hidden');
+    }
+
+    function openTeacherModal() {
+      const u = getGoogleSheetUrl();
+      document.getElementById('input-google-sheet-url').value = u;
+      const b = document.getElementById('sheet-config-badge');
+      b.textContent = u ? 'ATTIVO' : 'DA CONFIGURARE';
+      const records = loadClassRecords();
+      const tbody = document.getElementById('class-records-tbody');
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-4 text-center text-[#64748b] uppercase">NESSUN DATO SALVATO SU QUESTO DISPOSITIVO</td></tr>`;
+      } else {
+        tbody.innerHTML = records.map((r, idx) => `
+          <tr class="border-b border-[#e3f2fd]">
+            <td class="p-2.5">${r.cognome}</td><td class="p-2.5">${r.nome}</td><td class="p-2.5">${r.classe}</td>
+            <td class="p-2.5 text-center">${r.listening !== '' && r.listening !== undefined ? r.listening : '—'}</td>
+            <td class="p-2.5 text-center">${r.speaking !== '' && r.speaking !== undefined ? r.speaking : '—'}</td>
+            <td class="p-2.5 text-center">${r.reading !== '' && r.reading !== undefined ? r.reading : '—'}</td>
+            <td class="p-2.5 text-center">${r.writing !== '' && r.writing !== undefined ? r.writing : '—'}</td>
+            <td class="p-2.5 text-center">${computeStudentAverage(r) !== null ? computeStudentAverage(r) : '—'}</td>
+            <td class="no-print p-2.5 text-center"><button type="button" onclick="deleteSingleStudentRecord(${idx})" class="btn-kids bg-[#fdeeee] border border-[#e06c75] text-[#9c3838] px-2.5 py-1 rounded-lg text-xs cursor-pointer">🗑️</button></td>
+          </tr>`).join('');
+      }
+      document.getElementById('teacher-modal-backdrop').classList.remove('hidden');
+    }
+    function deleteSingleStudentRecord(index) {
+      const records = loadClassRecords(); const rec = records[index]; if (!rec) return;
+      if (!confirm(`Vuoi eliminare i dati di ${rec.cognome} ${rec.nome} (${rec.classe})?`)) return;
+      records.splice(index, 1); try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); } catch (e) {}
+      updateHubCardsLockState(); openTeacherModal();
+    }
+    function clearAllClassRecords() {
+      if (!confirm('Vuoi eliminare TUTTI i dati salvati per la Unit 4 (Classe 3ª) su questo dispositivo?')) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      sessionSubmittedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      teacherUnlockedSkills = { LISTENING: false, SPEAKING: false, READING: false, WRITING: false };
+      skillSummaries = {}; updateHubCardsLockState(); openTeacherModal();
+    }
+    function closeTeacherModal() { document.getElementById('teacher-modal-backdrop').classList.add('hidden'); }
+    function exportClassCSV() {
+      const records = loadClassRecords();
+      let csv = 'Cognome;Nome;Classe;Listening;Speaking;Reading;Writing;Media\n';
+      records.forEach(r => { csv += `"${r.cognome}";"${r.nome}";"${r.classe}";"${r.listening}";"${r.speaking}";"${r.reading}";"${r.writing}";"${computeStudentAverage(r) || ''}"\n`; });
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Registro_Unit4_Classe3.csv'; a.click();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      britishVoice = findBestBritishFemaleVoice();
+      renderEx1(); renderEx2(); renderEx3(); renderSpeakingSection(); renderReadingSection(); renderWritingSection();
+      restoreAssignedStudentFromPC();
+      [1, 2, 3].forEach(n => updateListeningAudioControls(n));
+      updateHubCardsLockState();
+    });
+  </script>
+</body>
+</html>
